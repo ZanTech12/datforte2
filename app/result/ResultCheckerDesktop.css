@@ -1,0 +1,788 @@
+
+/* ==========================================
+   DESKTOP A4 REPORT CARD
+========================================== */
+
+.a4-report-card {
+    width: 210mm;
+    min-width: 210mm;
+    max-width: 210mm;
+    min-height: 297mm;
+    padding: 12mm 13mm;
+    box-sizing: border-box;
+    background: #fff;
+    color: #222;
+    position: relative;
+    margin: 0 auto;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+
+/* DOUBLE BORDER */
+
+.a4-report-card::before,
+.a4-report-card::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 20;
+    border: 2.5px solid #111;
+}
+
+.a4-report-card::before {
+    inset: 0;
+}
+
+.a4-report-card::after {
+    inset: 7px;
+    border-width: 1px;
+}
+
+/* SCHOOL HEADER */
+
+.school-header {
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #1a365d;
+    position: relative;
+}
+
+.header-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+}
+
+.header-logo-wrap {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.header-center-info {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.school-heading {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+    color: #1a365d;
+}
+
+.school-address-text {
+    font-size: 8px;
+    line-height: 1.35;
+    color: #444;
+    margin-top: 3px;
+}
+
+.school-contact-line {
+    font-size: 8px;
+    line-height: 1.4;
+    color: #555;
+}
+
+.report-heading {
+    color: #c9952b;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.1px;
+    margin-top: 6px;
+}
+
+.report-meta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 5px;
+    padding: 4px 12px;
+    background: #f8fafc;
+    border: 1px solid #d9dee7;
+    border-radius: 3px;
+    font-size: 9px;
+    color: #444;
+}
+
+/* STUDENT PHOTO */
+
+.student-photo-frame,
+.student-photo-placeholder {
+    width: 78px;
+    height: 94px;
+    flex-shrink: 0;
+    border: 2px solid #333;
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+}
+
+.student-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* BIO DATA */
+
+.bio-data-section {
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    padding: 8px 10px;
+    margin-bottom: 9px;
+}
+
+.bio-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 7px 20px;
+}
+
+.bio-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.bio-label {
+    font-size: 8px;
+    font-weight: 700;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.bio-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: #222;
+}
+
+.name-highlight {
+    color: #1a365d;
+    font-size: 12px;
+}
+
+/* SECTION HEADINGS */
+
+.report-section-title {
+    font-size: 10px;
+    font-weight: 900;
+    color: #1a365d;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid #c9952b;
+    margin-bottom: 5px;
+}
+
+/* GRADES TABLE */
+
+.grades-container {
+    margin: 8px 0;
+}
+
+.grades-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 9px;
+}
+
+.grades-table th {
+    background: #1a365d;
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 5px 3px;
+    text-align: center;
+    font-weight: 800;
+    line-height: 1.25;
+    vertical-align: middle;
+}
+
+.grades-table th.ca-heading {
+    background: #2c5282;
+    padding-top: 9px;
+    padding-bottom: 9px;
+}
+
+.grades-table th.ca-subheading {
+    background: #2c5282;
+    font-size: 8px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+}
+
+.grades-table td {
+    border: 1px solid #d1d5db;
+    padding: 4px 3px;
+    line-height: 1.2;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.grades-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.grades-table .center {
+    text-align: center;
+}
+
+.grades-table .subject-cell {
+    font-weight: 700;
+    text-align: left;
+}
+
+.grades-table .total-cell {
+    font-weight: 900;
+    color: #1a365d;
+    background: #eff6ff;
+}
+
+.grades-table .remark-cell {
+    font-size: 8px;
+    font-style: italic;
+    color: #555;
+}
+
+.grades-table tfoot td {
+    background: #f1f5f9;
+    font-weight: 800;
+}
+
+.grades-table .summary-label {
+    text-align: right;
+    font-size: 8px;
+    text-transform: uppercase;
+}
+
+.grades-table .summary-value {
+    color: #1a365d;
+    text-align: center;
+    font-weight: 900;
+}
+
+.empty-result {
+    text-align: center;
+    padding: 12px !important;
+    color: #777;
+}
+
+/* GRADING KEY */
+
+.grading-key {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    background: #f1f5f9;
+    border-left: 3px solid #c9952b;
+    padding: 6px 9px;
+    margin: 8px 0;
+    font-size: 8px;
+}
+
+.grading-key strong {
+    color: #1a365d;
+}
+
+/* ATTENDANCE */
+
+.attendance-section {
+    margin: 9px 0;
+}
+
+.attendance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+}
+
+.attendance-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+    padding: 7px 5px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+}
+
+.attendance-label {
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #666;
+    line-height: 1.3;
+}
+
+.attendance-value {
+    font-size: 17px;
+    font-weight: 900;
+    color: #1a365d;
+    font-family: 'Courier New', monospace;
+}
+
+.attendance-value.present {
+    color: #15803d;
+}
+
+.attendance-value.absent {
+    color: #dc2626;
+}
+
+/* PSYCHOMOTOR */
+
+.psychomotor-section {
+    margin: 9px 0;
+}
+
+.psychomotor-key {
+    font-size: 8px;
+    color: #666;
+    margin: 3px 0 5px;
+}
+
+.psychomotor-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9px;
+    table-layout: fixed;
+}
+
+.psychomotor-table th {
+    background: #1a365d;
+    color: white;
+    border: 1px solid #d1d5db;
+    padding: 5px 3px;
+    font-weight: 800;
+}
+
+.psychomotor-table td {
+    border: 1px solid #d1d5db;
+    padding: 4px 3px;
+}
+
+.psychomotor-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.psychomotor-table .pm-center {
+    text-align: center;
+}
+
+.rating-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #1a365d;
+    color: white;
+    font-size: 8px;
+    font-weight: 900;
+}
+
+/* COMMENTS */
+
+.comments-container {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.comment-box {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #cbd5e1;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+
+.comment-title {
+    font-size: 8px;
+    font-weight: 900;
+    text-align: center;
+    color: #1a365d;
+    border-bottom: 1px solid #d1d5db;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+}
+
+.comment-text-area {
+    flex: 1;
+    min-height: 35px;
+    font-size: 9px;
+    line-height: 1.4;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+.comment-placeholder {
+    color: #aaa;
+}
+
+.signature-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 7px;
+}
+
+.signature-line {
+    width: 105px;
+    border-top: 1px solid #222;
+    margin-bottom: 3px;
+}
+
+.signature-label {
+    font-size: 8px;
+    font-weight: 700;
+    color: #555;
+}
+
+/* FOOTER */
+
+.report-footer {
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 2px double #1a365d;
+}
+
+.footer-dates-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.footer-date-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.footer-date-label {
+    font-size: 8px;
+    text-transform: uppercase;
+    color: #666;
+    font-weight: 700;
+}
+
+.footer-date-value {
+    font-size: 10px;
+    color: #222;
+    font-weight: 800;
+}
+
+.next-term-highlight {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+    padding: 7px;
+    margin-top: 8px;
+    background: #1a365d;
+    color: white;
+}
+
+.next-term-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+.next-term-date {
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.school-contact-footer {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 14px;
+    font-size: 8px;
+    color: #666;
+}
+
+/* SCREEN CONTROLS */
+
+.report-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   COMPACT A4 EXPORT
+========================================== */
+
+.a4-report-card.a4-compact-export {
+    box-sizing: border-box !important;
+    padding: 9mm 10mm !important;
+    line-height: 1.05 !important;
+    font-size: 8px !important;
+}
+
+.a4-report-card.a4-compact-export .school-header {
+    padding-bottom: 4px !important;
+    margin-bottom: 5px !important;
+}
+
+.a4-report-card.a4-compact-export .header-logo-wrap {
+    width: 60px !important;
+    height: 60px !important;
+}
+
+.a4-report-card.a4-compact-export .header-logo {
+    width: 58px !important;
+    height: 58px !important;
+}
+
+.a4-report-card.a4-compact-export .school-heading {
+    font-size: 14px !important;
+}
+
+.a4-report-card.a4-compact-export .student-photo-frame,
+.a4-report-card.a4-compact-export .student-photo-placeholder {
+    width: 65px !important;
+    height: 77px !important;
+}
+
+.a4-report-card.a4-compact-export .bio-data-section {
+    padding: 5px 8px !important;
+    margin-bottom: 5px !important;
+}
+
+.a4-report-card.a4-compact-export .bio-grid {
+    gap: 4px 15px !important;
+}
+
+.a4-report-card.a4-compact-export .bio-value {
+    font-size: 9px !important;
+}
+
+.a4-report-card.a4-compact-export .grades-container {
+    margin: 5px 0 !important;
+}
+
+.a4-report-card.a4-compact-export .grades-table th {
+    padding: 3px 2px !important;
+}
+
+.a4-report-card.a4-compact-export .grades-table th.ca-heading {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+.a4-report-card.a4-compact-export .grades-table th.ca-subheading {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+
+.a4-report-card.a4-compact-export .grades-table td {
+    padding: 2px !important;
+    line-height: 1.05 !important;
+}
+
+.a4-report-card.a4-compact-export .grading-key {
+    padding: 4px 6px !important;
+    margin: 5px 0 !important;
+}
+
+.a4-report-card.a4-compact-export .attendance-section,
+.a4-report-card.a4-compact-export .psychomotor-section {
+    margin: 5px 0 !important;
+}
+
+.a4-report-card.a4-compact-export .attendance-card {
+    padding: 4px !important;
+    gap: 2px !important;
+}
+
+.a4-report-card.a4-compact-export .attendance-value {
+    font-size: 13px !important;
+}
+
+.a4-report-card.a4-compact-export .psychomotor-key {
+    margin: 2px 0 3px !important;
+}
+
+.a4-report-card.a4-compact-export .psychomotor-table th,
+.a4-report-card.a4-compact-export .psychomotor-table td {
+    padding: 2px !important;
+    line-height: 1.05 !important;
+}
+
+.a4-report-card.a4-compact-export .rating-circle {
+    width: 13px !important;
+    height: 13px !important;
+    font-size: 7px !important;
+}
+
+.a4-report-card.a4-compact-export .comments-container {
+    gap: 7px !important;
+    margin: 5px 0 !important;
+}
+
+.a4-report-card.a4-compact-export .comment-box {
+    padding: 4px 6px !important;
+    gap: 2px !important;
+}
+
+.a4-report-card.a4-compact-export .comment-text-area {
+    min-height: 25px !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+}
+
+.a4-report-card.a4-compact-export .signature-section {
+    margin-top: 4px !important;
+}
+
+.a4-report-card.a4-compact-export .report-footer {
+    margin-top: 5px !important;
+    padding-top: 4px !important;
+}
+
+.a4-report-card.a4-compact-export .next-term-highlight {
+    padding: 4px !important;
+    margin-top: 4px !important;
+}
+
+.a4-report-card.a4-compact-export .school-contact-footer {
+    margin-top: 4px !important;
+    gap: 3px 10px !important;
+}
+
+/* ==========================================
+   PRINT
+========================================== */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 5mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #report-card-printable,
+    #report-card-printable * {
+        visibility: visible;
+    }
+
+    .report-preview-viewport {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .report-preview-scaler {
+        width: auto !important;
+        min-width: 0 !important;
+        transform: none !important;
+    }
+
+    #report-card-printable {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 210mm !important;
+        min-width: 210mm !important;
+        max-width: 210mm !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+    }
+
+    .a4-report-card.a4-compact-export {
+        width: 210mm !important;
+        min-width: 210mm !important;
+        max-width: 210mm !important;
+        min-height: 297mm !important;
+        transform: scale(var(--a4-print-scale, 1)) !important;
+        transform-origin: top center !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .a4-report-card::before,
+    .a4-report-card::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .grades-container {
+        overflow: visible !important;
+    }
+
+    .grades-table {
+        min-width: 0 !important;
+    }
+
+    .psychomotor-section {
+        overflow: visible !important;
+    }
+
+    .psychomotor-table {
+        min-width: 0 !important;
+    }
+
+    .grades-container::after {
+        display: none !important;
+    }
+
+    .screen-controls,
+    .print\:hidden {
+        display: none !important;
+    }
+}

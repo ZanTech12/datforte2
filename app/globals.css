@@ -1,27 +1,258 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   GLOBAL PAGE SETTINGS
+========================================= */
+
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: scroll;
 }
 
 body {
-  background-color: #f9fafb; /* gray-50 */
-  color: #1f2937; /* gray-800 */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    background-color: #f9fafb;
+    color: #1f2937;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
 }
 
-/* Custom scrollbar for a more premium feel */
+/* =========================================
+   CUSTOM SCROLLBAR
+========================================= */
+
 ::-webkit-scrollbar {
-  width: 8px;
+    width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+    background: #f1f5f9;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #1e3a8a; /* blue-900 */
-  border-radius: 4px;
+    background: #1e3a8a;
+    border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #1e40af; /* blue-800 */
+    background: #1e40af;
+}
+
+/* =========================================
+   A4 REPORT CARD - CANONICAL LAYOUT
+   Same dimensions on desktop and mobile.
+========================================= */
+
+.a4-report-card,
+#report-card-printable {
+    width: 794px !important;
+    min-width: 794px !important;
+    max-width: 794px !important;
+
+    min-height: 1123px !important;
+    height: auto !important;
+
+    box-sizing: border-box !important;
+    flex: 0 0 794px !important;
+
+    padding: 16px !important;
+
+    background: #ffffff !important;
+    color: #111827 !important;
+
+    border: 2px solid #1a365d !important;
+    border-radius: 0 !important;
+    box-shadow: none;
+
+    position: relative;
+    overflow: visible !important;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Keep all report elements within the A4 layout */
+
+#report-card-printable *,
+.a4-report-card * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MOBILE AND DESKTOP PREVIEW
+   Scale the complete A4 report, not its contents.
+========================================= */
+
+.report-card-preview-viewport {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.report-card-preview-scaled {
+    width: 794px;
+    min-width: 794px;
+    flex: 0 0 794px;
+    transform-origin: top center;
+}
+
+/* Prevent mobile styles from changing report layout */
+
+@media screen and (max-width: 767px) {
+    .a4-report-card,
+    #report-card-printable {
+        width: 794px !important;
+        min-width: 794px !important;
+        max-width: 794px !important;
+    }
+
+    .report-card-preview-viewport {
+        overflow: hidden;
+    }
+}
+
+/* =========================================
+   PRINT
+   Preserve the same report design.
+========================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 210mm !important;
+        min-width: 0 !important;
+        height: auto !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #ffffff !important;
+        overflow: hidden !important;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Hide everything except the report */
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #report-card-printable,
+    #report-card-printable * {
+        visibility: visible !important;
+    }
+
+    /* Remove preview scaling wrapper */
+
+    .report-card-preview-viewport {
+        display: block !important;
+        width: 794px !important;
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        margin: 0 auto !important;
+    }
+
+    .report-card-preview-scaled {
+        display: block !important;
+        width: 794px !important;
+        min-width: 794px !important;
+        margin: 0 auto !important;
+        transform: none !important;
+    }
+
+    /* Keep the original A4 report dimensions and border */
+
+    #report-card-printable {
+        display: block !important;
+
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+
+        width: 794px !important;
+        min-width: 794px !important;
+        max-width: 794px !important;
+
+        min-height: 1123px !important;
+        height: auto !important;
+
+        padding: 16px !important;
+        margin: 0 auto !important;
+
+        box-sizing: border-box !important;
+
+        border: 2px solid #1a365d !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+
+        background: #ffffff !important;
+        color: #111827 !important;
+
+        transform: scale(var(--a4-print-scale, 1)) !important;
+        transform-origin: top center !important;
+
+        overflow: visible !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        page-break-after: avoid !important;
+    }
+
+    /* Preserve report colours */
+
+    #report-card-printable *,
+    #report-card-printable {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Prevent tables from overflowing */
+
+    #report-card-printable table {
+        max-width: 100% !important;
+    }
+
+    #report-card-printable .overflow-x-auto {
+        overflow: visible !important;
+    }
+
+    /* Avoid splitting report sections */
+
+    #report-card-printable .bio-data-section,
+    #report-card-printable .comment-box-elegant,
+    #report-card-printable .attendance-section,
+    #report-card-printable .psychomotor-section,
+    #report-card-printable .grading-key-elegant,
+    #report-card-printable .sheet-footer-elegant,
+    #report-card-printable table,
+    #report-card-printable tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* Hide buttons and controls */
+
+    .print\:hidden {
+        display: none !important;
+    }
 }
